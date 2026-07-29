@@ -1,0 +1,101 @@
+name: laundry_app
+description: "Cleanzy — a production-ready laundry service Flutter application."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.12.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Localization delegates + RTL (MaterialLocalizations, etc.). Manages its own
+  # pinned `intl` version, so we do not depend on `intl` directly.
+  flutter_localizations:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+
+  # State management
+  flutter_bloc: ^9.1.1
+  equatable: ^2.1.0
+
+  # Navigation
+  go_router: ^17.3.0
+
+  # Dependency injection
+  get_it: ^9.2.1
+
+  # Functional error handling (Either/Option for use cases)
+  fpdart: ^1.2.0
+
+  # SVG icon rendering (bundled icons exported from the Figma icon library)
+  flutter_svg: ^2.3.0
+
+  # Backend — Supabase (auth, Postgres, storage, realtime, edge functions).
+  # Its bundled realtime client also covers networking + connectivity, so no
+  # separate HTTP/connectivity package is required.
+  supabase_flutter: ^2.8.0
+
+  # Environment configuration (.env: SUPABASE_URL, SUPABASE_ANON_KEY)
+  flutter_dotenv: ^5.2.1
+
+  # Device-local key/value storage (onboarding-seen flag, locale preference).
+  shared_preferences: ^2.3.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^6.0.0
+  bloc_test: ^10.0.0
+  mocktail: ^1.0.5
+  flutter_launcher_icons: ^0.14.4
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    # Environment file loaded by flutter_dotenv at startup.
+    - .env
+    - assets/icon/
+    - assets/images/orders/
+    - assets/images/splash/
+    - assets/images/onboarding/
+    - assets/icons/common/
+    - assets/icons/home/
+    - assets/icons/nav/
+    - assets/icons/services/
+    - assets/icons/orders/
+    - assets/icons/profile/
+
+  # Variable fonts: each file covers its whole weight range (and, for
+  # Cairo, its slant range), so no per-weight entries are needed — Flutter
+  # resolves the requested FontWeight against the font's fvar axis.
+  fonts:
+    - family: Nunito
+      fonts:
+        - asset: "assets/fonts/nunito/Nunito[wght].ttf"
+    - family: Cairo
+      fonts:
+        - asset: "assets/fonts/cairo/Cairo[wght,slnt].ttf"
+
+# Generates lib/../android, ios, web, and windows launcher icons from a
+# single source image — see docs/architecture/ADR-002-app-icon-generation.md.
+# Not consumed by the app itself; re-run `dart run flutter_launcher_icons`
+# after replacing assets/icon/app_icon.png.
+flutter_launcher_icons:
+  android: true
+  ios: true
+  remove_alpha_ios: true
+  image_path: "assets/icon/app_icon.png"
+  min_sdk_android: 21
+  web:
+    generate: true
+    image_path: "assets/icon/app_icon.png"
+  windows:
+    generate: true
+    image_path: "assets/icon/app_icon.png"
+    icon_size: 48

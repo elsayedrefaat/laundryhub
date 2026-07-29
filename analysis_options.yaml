@@ -1,0 +1,63 @@
+# Static analysis configuration.
+#
+# Builds on the recommended Flutter lints and adds stricter type-safety
+# analyzer modes plus a curated set of correctness/readability lints. See
+# https://dart.dev/tools/analysis and https://dart.dev/lints.
+#
+# NOTE: A few higher-churn rules (unawaited_futures, require_trailing_commas,
+# always_use_package_imports) are intentionally left off for now — the codebase
+# uses relative imports by convention and has many intentional fire-and-forget
+# animation/navigation calls; enabling those should be a separate, analyzer-
+# verified migration. See docs/TECH_DEBT.md.
+include: package:flutter_lints/flutter.yaml
+
+# The codebase is written to a 100-column line length (wider than dart
+# format's 80-column default) — set explicitly so `dart format .` matches the
+# existing convention instead of reflowing every file to a narrower width.
+formatter:
+  page_width: 100
+
+analyzer:
+  # Stricter type checking than the defaults.
+  language:
+    # Flag implicit `dynamic`→T downcasts; every cast must be explicit.
+    strict-casts: true
+    # Flag types that resolve to `dynamic` via missing inference.
+    strict-inference: true
+    # Flag raw generic types (e.g. `Map` / `List` without type arguments).
+    strict-raw-types: true
+
+linter:
+  rules:
+    # --- Requested strict rules ---
+    avoid_dynamic_calls: true
+    exhaustive_cases: true
+    unnecessary_lambdas: true
+
+    # --- Correctness ---
+    cancel_subscriptions: true
+    close_sinks: true
+    prefer_void_to_null: true
+    use_build_context_synchronously: true
+    avoid_slow_async_io: true
+    avoid_type_to_string: true
+    unnecessary_null_checks: true
+    noop_primitive_operations: true
+
+    # --- Sprint 2: additional low-churn strictness ---
+    # No production code relies on debug prints or package-style imports
+    # today, so both land with zero new violations; they lock in the
+    # existing convention rather than forcing a migration (contrast with
+    # `always_use_package_imports`, still deferred — see the note above).
+    avoid_print: true
+    prefer_relative_imports: true
+
+    # --- Readability / consistency (low-churn; codebase already follows these) ---
+    prefer_single_quotes: true
+    prefer_const_constructors: true
+    prefer_const_constructors_in_immutables: true
+    prefer_const_declarations: true
+    prefer_final_locals: true
+    prefer_final_in_for_each: true
+    sort_child_properties_last: true
+    unnecessary_parenthesis: true
