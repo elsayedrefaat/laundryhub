@@ -2,7 +2,7 @@
 
 ## Provenance
 
-This repository is a **public portfolio edition** of a private project,
+This repository is the **public, portfolio-published version** of a private project,
 published by its author, Elsayed Refaat, for technical evaluation and
 demonstration purposes. It was extracted from the private source with a
 **fresh commit history** (this repository's history does not include the

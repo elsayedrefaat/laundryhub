@@ -5,7 +5,7 @@ All notable changes to this project are documented here, following
 Each entry links to the sprint report with the full file-by-file detail —
 this file is the scannable summary.
 
-## [Public Portfolio Edition] — 2026-07-30
+## [Public Release] — 2026-07-30
 
 Extracted from the private source repository into this standalone public
 repository, with a fresh commit history. No application behavior changed.

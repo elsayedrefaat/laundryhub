@@ -1,6 +1,6 @@
 # Architecture
 
-Cleanzy (LaundryHub) is built with **Clean Architecture** in **feature-first**
+Cleanzy is built with **Clean Architecture** in **feature-first**
 vertical slices, on top of a **server-authoritative Supabase** backend.
 Nothing the client computes — price, promo validity, order status — is
 trusted; the Flutter app renders state and calls RPCs, Postgres decides.
