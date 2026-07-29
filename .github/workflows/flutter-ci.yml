@@ -1,0 +1,79 @@
+name: Flutter CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  analyze:
+    name: Format & Analyze
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.44.6"
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      # .env is gitignored (never committed — see SECURITY.md). It's declared
+      # as a pubspec asset, so analyze/test need the file to exist; the
+      # placeholder values are never read by analyze/test itself.
+      - name: Create placeholder .env
+        run: cp .env.EXAMPLE .env
+
+      - name: Verify formatting
+        run: dart format --output=none --set-exit-if-changed .
+
+      - name: Analyze
+        run: flutter analyze
+
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.44.6"
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Create placeholder .env
+        run: cp .env.EXAMPLE .env
+
+      - name: Run tests
+        run: flutter test
+
+  build-web:
+    name: Build (Web)
+    runs-on: ubuntu-latest
+    needs: [analyze, test]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.44.6"
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Create placeholder .env
+        run: cp .env.EXAMPLE .env
+
+      - name: Build web (verifies the app compiles cleanly)
+        run: flutter build web
