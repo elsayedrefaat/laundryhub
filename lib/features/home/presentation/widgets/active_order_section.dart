@@ -59,25 +59,33 @@ class ActiveOrderSection extends StatelessWidget {
                     children: [
                       Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Text(
-                                'Order #${order.orderNumber}',
-                                style: typography.bodyB5Medium.copyWith(
-                                  color: AppColors.textSecondary,
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text(
+                                  'Order #${order.orderNumber}',
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: typography.bodyB5Medium.copyWith(
+                                    color: AppColors.textSecondary,
+                                  ),
                                 ),
-                              ),
-                              const SizedBox(height: AppSpacing.space4),
-                              Text(
-                                order.pickupTimeLabel,
-                                style: typography.bodyB3Bold.copyWith(color: AppColors.textPrimary),
-                              ),
-                            ],
+                                const SizedBox(height: AppSpacing.space4),
+                                Text(
+                                  order.pickupTimeLabel,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: typography.bodyB3Bold.copyWith(
+                                    color: AppColors.textPrimary,
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
+                          const SizedBox(width: AppSpacing.space8),
                           StatusBadge(label: order.status.label, tone: AppStatusTone.success),
                         ],
                       ),
