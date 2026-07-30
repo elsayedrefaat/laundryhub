@@ -5,6 +5,23 @@ All notable changes to this project are documented here, following
 Each entry links to the sprint report with the full file-by-file detail —
 this file is the scannable summary.
 
+## [Unreleased]
+
+### Fixed
+- `ActiveOrderSection` (Home's Active Order card): a `RenderFlex` overflow
+  on the order number/pickup-time column when it collided with the status
+  badge, found while capturing real application screenshots. Fixed by
+  wrapping the text column in `Expanded` and truncating both lines with
+  `maxLines: 1` + `TextOverflow.ellipsis`. Verified with `flutter analyze`
+  (0 issues) and `flutter test` (131/131 passing) after the change.
+
+### Added
+- Eleven real application screenshots in `docs/screenshots/` (Splash,
+  Onboarding, Login, all four Create Order steps, Order Placed, Order
+  Tracking, Profile), embedded in the README's Application Preview.
+  Notifications and a post-fix Home re-capture remain open — see
+  `docs/screenshots/README.md`.
+
 ## [Public Release] — 2026-07-30
 
 Extracted from the private source repository into this standalone public

@@ -81,16 +81,38 @@ decisions, and the trade-offs behind them — is its own section:
 
 > [!IMPORTANT]
 > Every screenshot below is the **real, running application** — no mockups,
-> no AI-generated imagery. Because this published repository intentionally
-> ships without a bundled backend (see [Configuration](#configuration)), the
-> screens that require live data (Home, Orders, Create Order, Profile) are
-> not yet captured here. What's below is what the app genuinely renders
-> without one; the full set, and exactly how to capture it yourself, is
-> tracked in [`docs/screenshots/README.md`](docs/screenshots/README.md).
+> no AI-generated imagery. `home.jpg` is intentionally **not** shown here: it
+> was captured with a genuine layout bug (a `RenderFlex` overflow on the
+> Active Order card), which has since been fixed in code
+> (`lib/features/home/presentation/widgets/active_order_section.dart`) but
+> not yet re-screenshotted. Full capture status, sourcing, and that bug's
+> details: [`docs/screenshots/README.md`](docs/screenshots/README.md).
 
-<!-- Real screenshots are embedded here once captured — see docs/screenshots/README.md for current status and the exact steps to complete the set. -->
+<table>
+<tr>
+<td align="center" width="33%"><img src="docs/screenshots/splash.jpg" width="220" alt="Splash" /><br/><sub>Splash</sub></td>
+<td align="center" width="33%"><img src="docs/screenshots/onboarding.jpg" width="220" alt="Onboarding" /><br/><sub>Onboarding</sub></td>
+<td align="center" width="33%"><img src="docs/screenshots/login.jpg" width="220" alt="Login" /><br/><sub>Login</sub></td>
+</tr>
+<tr>
+<td align="center" width="33%"><img src="docs/screenshots/select-service.jpg" width="220" alt="Create Order — Select Service" /><br/><sub>Create Order — Select Service</sub></td>
+<td align="center" width="33%"><img src="docs/screenshots/create-order-bag-items.jpg" width="220" alt="Create Order — Bag & Items" /><br/><sub>Create Order — Bag & Items</sub></td>
+<td align="center" width="33%"><img src="docs/screenshots/create-order-schedule.jpg" width="220" alt="Create Order — Schedule" /><br/><sub>Create Order — Schedule</sub></td>
+</tr>
+<tr>
+<td align="center" width="33%"><img src="docs/screenshots/create-order-review.jpg" width="220" alt="Create Order — Review" /><br/><sub>Create Order — Review</sub></td>
+<td align="center" width="33%"><img src="docs/screenshots/order-placed.jpg" width="220" alt="Order Placed" /><br/><sub>Order Placed</sub></td>
+<td align="center" width="33%"><img src="docs/screenshots/tracking.jpg" width="220" alt="Order Tracking" /><br/><sub>Order Tracking</sub></td>
+</tr>
+<tr>
+<td align="center" width="33%"><img src="docs/screenshots/profile.jpg" width="220" alt="Profile" /><br/><sub>Profile</sub></td>
+<td colspan="2"></td>
+</tr>
+</table>
 
-See [`docs/screenshots/README.md`](docs/screenshots/README.md) for the current, honest status of this section.
+Notifications, and a re-captured Home (post-bug-fix), are still open — see
+[`docs/screenshots/README.md`](docs/screenshots/README.md) for exact status
+and how to complete the set.
 
 ---
 
@@ -534,10 +556,12 @@ project; this repo intentionally ships no working credentials.
 It's published for evaluation, not reuse — see [`NOTICE.md`](NOTICE.md).
 Issues and PRs are still welcome; see [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
-**Why do some screenshots say "not yet captured"?**
-Because this repository ships without a live backend by design (see
-[Configuration](#configuration)) — screens needing real data aren't faked.
-See [`docs/screenshots/README.md`](docs/screenshots/README.md).
+**Why isn't Home in the screenshot gallery?**
+It was captured with a real, since-fixed layout bug (see
+[Application Preview](#application-preview)) and hasn't been re-captured
+yet. Screens aren't shown with known visual bugs, and nothing here is
+faked. See [`docs/screenshots/README.md`](docs/screenshots/README.md) for
+full capture status.
 
 **Is there an admin/employee dashboard?**
 Not yet — the backend's role model supports one, but no admin-facing UI has
