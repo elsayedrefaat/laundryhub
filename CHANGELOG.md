@@ -16,11 +16,14 @@ this file is the scannable summary.
   (0 issues) and `flutter test` (131/131 passing) after the change.
 
 ### Added
-- Eleven real application screenshots in `docs/screenshots/` (Splash,
-  Onboarding, Login, all four Create Order steps, Order Placed, Order
-  Tracking, Profile), embedded in the README's Application Preview.
-  Notifications and a post-fix Home re-capture remain open — see
-  `docs/screenshots/README.md`.
+- Thirteen real application screenshots in `docs/screenshots/` — every
+  screen from the original requested list except `dashboard.png` (no such
+  screen exists in this app) — embedded in the README's Application
+  Preview: Splash, Onboarding, Login, Home, all four Create Order steps,
+  Order Placed, Order Tracking, Profile, and Notifications. `home.png` was
+  captured after the overflow fix above and confirms it renders cleanly.
+  Remaining nice-to-haves (Sign Up, Settings, responsive/loading/empty/error
+  states, demo GIF) tracked in `docs/screenshots/README.md`.
 
 ## [Public Release] — 2026-07-30
 

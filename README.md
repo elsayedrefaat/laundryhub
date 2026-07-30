@@ -81,12 +81,11 @@ decisions, and the trade-offs behind them — is its own section:
 
 > [!IMPORTANT]
 > Every screenshot below is the **real, running application** — no mockups,
-> no AI-generated imagery. `home.jpg` is intentionally **not** shown here: it
-> was captured with a genuine layout bug (a `RenderFlex` overflow on the
-> Active Order card), which has since been fixed in code
-> (`lib/features/home/presentation/widgets/active_order_section.dart`) but
-> not yet re-screenshotted. Full capture status, sourcing, and that bug's
-> details: [`docs/screenshots/README.md`](docs/screenshots/README.md).
+> no AI-generated imagery. `home.png` was re-captured on a real device after
+> fixing a genuine layout bug found in an earlier Home capture (a
+> `RenderFlex` overflow on the Active Order card — see
+> [`docs/screenshots/README.md`](docs/screenshots/README.md) for the
+> before/after and the fix itself).
 
 <table>
 <tr>
@@ -95,24 +94,28 @@ decisions, and the trade-offs behind them — is its own section:
 <td align="center" width="33%"><img src="docs/screenshots/login.jpg" width="220" alt="Login" /><br/><sub>Login</sub></td>
 </tr>
 <tr>
+<td align="center" width="33%"><img src="docs/screenshots/home.png" width="220" alt="Home" /><br/><sub>Home</sub></td>
 <td align="center" width="33%"><img src="docs/screenshots/select-service.jpg" width="220" alt="Create Order — Select Service" /><br/><sub>Create Order — Select Service</sub></td>
 <td align="center" width="33%"><img src="docs/screenshots/create-order-bag-items.jpg" width="220" alt="Create Order — Bag & Items" /><br/><sub>Create Order — Bag & Items</sub></td>
-<td align="center" width="33%"><img src="docs/screenshots/create-order-schedule.jpg" width="220" alt="Create Order — Schedule" /><br/><sub>Create Order — Schedule</sub></td>
 </tr>
 <tr>
+<td align="center" width="33%"><img src="docs/screenshots/create-order-schedule.jpg" width="220" alt="Create Order — Schedule" /><br/><sub>Create Order — Schedule</sub></td>
 <td align="center" width="33%"><img src="docs/screenshots/create-order-review.jpg" width="220" alt="Create Order — Review" /><br/><sub>Create Order — Review</sub></td>
 <td align="center" width="33%"><img src="docs/screenshots/order-placed.jpg" width="220" alt="Order Placed" /><br/><sub>Order Placed</sub></td>
-<td align="center" width="33%"><img src="docs/screenshots/tracking.jpg" width="220" alt="Order Tracking" /><br/><sub>Order Tracking</sub></td>
 </tr>
 <tr>
+<td align="center" width="33%"><img src="docs/screenshots/tracking.jpg" width="220" alt="Order Tracking" /><br/><sub>Order Tracking</sub></td>
 <td align="center" width="33%"><img src="docs/screenshots/profile.jpg" width="220" alt="Profile" /><br/><sub>Profile</sub></td>
-<td colspan="2"></td>
+<td align="center" width="33%"><img src="docs/screenshots/notifications.png" width="220" alt="Notifications" /><br/><sub>Notifications</sub></td>
 </tr>
 </table>
 
-Notifications, and a re-captured Home (post-bug-fix), are still open — see
-[`docs/screenshots/README.md`](docs/screenshots/README.md) for exact status
-and how to complete the set.
+Every screen from the original request list is now captured, real, and
+verified — the only intentional gap is `dashboard.png`, because this app
+has no admin/analytics Dashboard screen (see the [FAQ](#faq)). A few nice-to-have extras
+(Sign Up, a dedicated Settings sub-screen, responsive/loading/empty/error
+states, and the demo GIF) are still open — see
+[`docs/screenshots/README.md`](docs/screenshots/README.md) for exact status.
 
 ---
 
